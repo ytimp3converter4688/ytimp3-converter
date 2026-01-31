@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online video to MP3 converter. Convert videos to high-quality MP3 audio files instantly. Fast, secure, and easy to use.">
+    <meta name="keywords" content="video to mp3, mp3 converter, audio converter, video converter, online converter">
+    <meta name="author" content="ytimp3 converter">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="ytimp3 converter - Free Online Video to MP3 Converter">
+    <meta property="og:description" content="Convert videos to high-quality MP3 audio files instantly. Fast, secure, and easy to use.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ytimp3 converter - Free Online Video to MP3 Converter">
+    <meta name="twitter:description" content="Convert videos to high-quality MP3 audio files instantly.">
+    <title>ytimp3 converter - Free Online Video to MP3 Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <span class="logo-icon">&#9658;</span>
+                    <span class="logo-text">ytimp3<span class="logo-highlight">converter</span></span>
+                </a>
+                <nav class="nav">
+                    <a href="#converter" class="nav-link">Home</a>
+                    <a href="#how-it-works" class="nav-link">How it Works</a>
+                    <a href="#legal" class="nav-link">Legal</a>
+                </nav>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#converter" class="mobile-nav-link">Home</a>
+            <a href="#how-it-works" class="mobile-nav-link">How it Works</a>
+            <a href="#legal" class="mobile-nav-link">Legal</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero / Converter Section -->
+        <section class="hero" id="converter">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">ytimp3 converter</h1>
+                    <p class="hero-subtitle">Convert videos you own the rights to</p>
+                    
+                    <!-- Converter Box -->
+                    <div class="converter-box">
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="videoUrl" 
+                                class="video-input" 
+                                placeholder="Paste video link here"
+                                autocomplete="off"
+                            >
+                            <button class="paste-btn" id="pasteBtn" title="Paste from clipboard">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <button class="convert-btn" id="convertBtn">
+                            <span class="btn-text">Convert</span>
+                            <span class="btn-icon">&#10148;</span>
+                        </button>
+                    </div>
+
+                    <!-- Loading Animation -->
+                    <div class="loading-section" id="loadingSection">
+                        <div class="loading-spinner">
+                            <div class="spinner-ring"></div>
+                            <div class="spinner-ring"></div>
+                            <div class="spinner-ring"></div>
+                        </div>
+                        <p class="loading-text">Analyzing video...</p>
+                        <div class="loading-progress">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Format Selection -->
+                    <div class="format-section" id="formatSection">
+                        <h3 class="format-title">Select Format</h3>
+                        <div class="format-grid">
+                            <button class="format-card" data-format="mp3-128">
+                                <div class="format-icon">&#127925;</div>
+                                <div class="format-name">MP3</div>
+                                <div class="format-quality">128kbps</div>
+                            </button>
+                            <button class="format-card" data-format="mp3-320">
+                                <div class="format-icon">&#127925;</div>
+                                <div class="format-name">MP3</div>
+                                <div class="format-quality">320kbps</div>
+                                <span class="format-badge">HD</span>
+                            </button>
+                            <button class="format-card" data-format="mp4-360">
+                                <div class="format-icon">&#127909;</div>
+                                <div class="format-name">MP4</div>
+                                <div class="format-quality">360p</div>
+                            </button>
+                            <button class="format-card" data-format="mp4-720">
+                                <div class="format-icon">&#127909;</div>
+                                <div class="format-name">MP4</div>
+                                <div class="format-quality">720p</div>
+                                <span class="format-badge">HD</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Result Preview -->
+                    <div class="result-section" id="resultSection">
+                        <div class="result-card">
+                            <div class="result-thumbnail">
+                                <div class="thumbnail-placeholder" id="thumbnailPlaceholder">
+                                    <span>&#127909;</span>
+                                </div>
+                                <div class="thumbnail-overlay">
+                                    <span class="duration">00:00</span>
+                                </div>
+                            </div>
+                            <div class="result-info">
+                                <h4 class="result-title" id="resultTitle">Video Title Will Appear Here</h4>
+                                <p class="result-meta">
+                                    <span class="result-format" id="resultFormat">MP3 - 128kbps</span>
+                                    <span class="separator">•</span>
+                                    <span class="result-size">~3.5 MB</span>
+                                </p>
+                            </div>
+                            <button class="download-btn" id="downloadBtn">
+                                <span class="download-icon">&#11015;</span>
+                                <span>Download</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works" id="how-it-works">
+            <div class="container">
+                <h2 class="section-title">How It Works</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">&#128203;</div>
+                        <h3 class="step-title">Paste Video Link</h3>
+                        <p class="step-desc">Copy and paste the video URL you want to convert into the input field above.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">&#9989;</div>
+                        <h3 class="step-title">Select Format</h3>
+                        <p class="step-desc">Choose your preferred audio or video format and quality from the available options.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">&#11015;</div>
+                        <h3 class="step-title">Download File</h3>
+                        <p class="step-desc">Click the download button to save your converted file to your device.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Why Choose Us</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">&#9889;</div>
+                        <h3>Fast Conversion</h3>
+                        <p>Quick processing with optimized servers for minimal wait times.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">&#128275;</div>
+                        <h3>No Registration</h3>
+                        <p>Convert videos instantly without creating an account.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">&#128241;</div>
+                        <h3>Mobile Friendly</h3>
+                        <p>Works perfectly on all devices - phones, tablets, and desktops.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">&#128272;</div>
+                        <h3>Secure & Private</h3>
+                        <p>Your data is never stored. All conversions are processed securely.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Legal Section -->
+        <section class="legal-section" id="legal">
+            <div class="container">
+                <div class="legal-box">
+                    <h2 class="legal-title">Legal Disclaimer</h2>
+                    <div class="legal-content">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="legalCheckbox" class="legal-checkbox">
+                            <label for="legalCheckbox" class="checkbox-label">
+                                I confirm I have rights to convert this content
+                            </label>
+                        </div>
+                        <div class="legal-text">
+                            <p><strong>This tool is for personal use only.</strong></p>
+                            <p>Users are responsible for ensuring they have the necessary rights and permissions to convert and download any content. This service is intended for converting videos that you own or have explicit permission to use.</p>
+                            <p>We do not host any copyrighted material on our servers. All conversions are performed temporarily and files are not stored permanently.</p>
+                            <p>By using this service, you agree to comply with all applicable copyright laws and regulations in your jurisdiction.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <span class="logo-icon">&#9658;</span>
+                        <span class="logo-text">ytimp3<span class="logo-highlight">converter</span></span>
+                    </a>
+                    <p class="footer-tagline">Free Online Video to MP3 Converter</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <span class="footer-separator">|</span>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <span class="footer-separator">|</span>
+                    <a href="#" class="footer-link">Contact</a>
+                </div>
+                <p class="footer-copyright">&copy; 2026 ytimp3 converter. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">&#10004;</span>
+        <span class="toast-message" id="toastMessage">Message</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
